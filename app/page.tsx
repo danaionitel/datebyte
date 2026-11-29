@@ -221,7 +221,7 @@ export default function EnchantingDateProposalApp() {
           "People",
           "Hit charts from a random year",
           "La La Land – and I agree with you that Emma Watson is a stronza",
-          "Some nerdy movie – your choice",
+          "The Lord of the Rings – or another nerdy movie",
           "We watch a sunset",
           "Another funny musical – maybe about Scientology",
         ].map((movie) => (
@@ -251,12 +251,13 @@ export default function EnchantingDateProposalApp() {
           max={100}
           step={25}
           onValueChange={(value) =>
-            setAnswers({ ...answers, excitement: value[0] })
+            setAnswers({ ...answers, excitement: 50 + Math.abs(value[0] - 50) })
           }
         />
         <div className="flex justify-between mt-6 text-sm text-pink-600 font-semibold">
-          <span>😐 Can&apos;t wait!</span>
-          <span>🤩 Super duper excited!</span>
+          <span>🤩 Super duper excited! (100%)</span>
+          <span>50%</span>
+          <span>🤩 Super duper excited! (100%)</span>
         </div>
       </div>
       <motion.div
