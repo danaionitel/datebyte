@@ -26,10 +26,9 @@ export async function POST(request: Request) {
       subject: '💕 New Date Response!',
       html: `
         <h1>She responded!</h1>
-        <p>Date: ${new Date(data.date).toLocaleDateString()}</p>
-        <p>Time: ${data.time}</p>
+        <p>When: ${data.date}</p>
         <p>Food: ${data.food.join(', ')}</p>
-        <p>Movie: ${data.movie}</p>
+        <p>Watch: ${data.movie}</p>
         <p>Excitement: ${data.excitement}/100</p>
       `,
       attachments: [{

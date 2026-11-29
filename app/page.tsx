@@ -13,15 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Heart, Coffee, Film, Utensils, Clock } from "lucide-react";
+import { Heart, Gift, Film, Utensils } from "lucide-react";
 import confetti from "canvas-confetti";
 import ThemedCard from "@/components/ThemedCard";
 import Sparkles from "@/components/Sparkles";
@@ -32,8 +24,7 @@ import SelectButton from "@/components/SelectButton";
 
 interface Answers {
   isAvailable: boolean | null;
-  date: Date | null;
-  time: string;
+  date: string;
   food: string[];
   movie: string;
   excitement: number;
@@ -55,20 +46,12 @@ export default function EnchantingDateProposalApp() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({
     isAvailable: null,
-    date: null,
-    time: "",
+    date: "",
     food: [],
     movie: "",
     excitement: 50,
   });
 
-  const [hour, setHour] = useState<string>("7");
-  const [minute, setMinute] = useState<string>("00");
-  const [ampm, setAmpm] = useState<string>("PM");
-
-  useEffect(() => {
-    setAnswers((prev) => ({ ...prev, time: `${hour}:${minute} ${ampm}` }));
-  }, [hour, minute, ampm]);
 
   const handleAnswer = (key: keyof Answers, value: Answers[keyof Answers]) => {
     setAnswers({ ...answers, [key]: value });
@@ -83,14 +66,6 @@ export default function EnchantingDateProposalApp() {
     });
   };
 
-  const formatDate = (d: Date | null) => {
-    if (!d) return "";
-    try {
-      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    } catch {
-      return d.toDateString();
-    }
-  };
 
   const steps = [
     
@@ -122,7 +97,7 @@ export default function EnchantingDateProposalApp() {
               variant="outline"
               className="border-pink-300 text-pink-500 hover:bg-pink-100 font-bold py-2 px-4 rounded-full transition-all duration-300 transform hover:scale-105"
             >
-              No
+              No other options possible
             </Button>
           </DialogTrigger>
           <DialogContent className="bg-pink-50 border-2 border-pink-300">
@@ -170,60 +145,27 @@ export default function EnchantingDateProposalApp() {
         alt="Excited bear gif"
         className="w-full max-w-md mx-auto mb-6 rounded-2xl shadow-2xl shadow-pink-300/30"
       />
-      <div className="mb-6 p-4 bg-white rounded-lg shadow-lg">
-        <Calendar
-          mode="single"
-          selected={answers.date || undefined}
-          onSelect={(date) => setAnswers({ ...answers, date: date || null })}
-          className="mx-auto mb-4 w-full max-w-md"
-        />
-        <div className="flex gap-3 justify-center mt-4">
-          <Select onValueChange={(val) => setHour(val)}>
-            <SelectTrigger className="w-24 bg-pink-50 border-pink-200 text-pink-700">
-              <SelectValue placeholder="Hour" />
-            </SelectTrigger>
-            <SelectContent>
-              {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => (
-                <SelectItem key={h} value={`${h}`}>
-                  {h}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <Select onValueChange={(val) => setMinute(val)}>
-            <SelectTrigger className="w-20 bg-pink-50 border-pink-200 text-pink-700">
-              <SelectValue placeholder="Min" />
-            </SelectTrigger>
-            <SelectContent>
-              {['00', '15', '30', '45'].map((m) => (
-                <SelectItem key={m} value={m}>
-                  {m}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <Select onValueChange={(val) => setAmpm(val)}>
-            <SelectTrigger className="w-20 bg-pink-50 border-pink-200 text-pink-700">
-              <SelectValue placeholder="AM/PM" />
-            </SelectTrigger>
-            <SelectContent>
-              {['AM', 'PM'].map((ap) => (
-                <SelectItem key={ap} value={ap}>
-                  {ap}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+      <div className="grid grid-cols-1 gap-4 mb-8 max-w-md mx-auto">
+        {[
+          "When we are in Italy soon",
+          "When you move to Paris",
+          "6 February",
+        ].map((when) => (
+          <SelectButton
+            key={when}
+            icon={<Heart className="w-6 h-6" />}
+            label={when}
+            isSelected={answers.date === when}
+            onClick={() => setAnswers({ ...answers, date: when })}
+          />
+        ))}
       </div>
       <Button
         onClick={() => setStep(step + 1)}
-        disabled={!answers.date || !answers.time}
+        disabled={!answers.date}
         className="bg-gradient-to-r from-pink-500 to-rose-500 hover:brightness-95 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
       >
-        <Clock className="mr-2 h-5 w-5" /> Set our date!{" "}
+        <Heart className="mr-2 h-5 w-5" /> Set our date!{" "}
         <Heart className="ml-2 h-5 w-5" />
       </Button>
       </StepCard>
@@ -233,15 +175,17 @@ export default function EnchantingDateProposalApp() {
     <motion.div key="step2" className="text-center" {...fadeInUp}>
       <StepCard stepNumber={2} totalSteps={6}>
       <h2 className="text-4xl sm:text-5xl font-playfair font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-pink-600">
-        What shall we feast on, my dear?
+        What shall we feast on?
       </h2>
       <div className="grid grid-cols-2 gap-4 md:gap-6 mb-8">
         {[
-          { name: "Lasagna", icon: <Utensils className="w-6 h-6" /> },
-          { name: "Chicken Pie", icon: <Utensils className="w-6 h-6" /> },
-          { name: "Chicken Shawarma", icon: <Utensils className="w-6 h-6" /> },
-          { name: "Snack Platter", icon: <Coffee className="w-6 h-6" /> },
-          { name: "Mix rice", icon: <Utensils className="w-6 h-6" /> },
+          { name: "Maybe a surprise", icon: <Gift className="w-6 h-6" /> },
+          { name: "It's going to be a surprise", icon: <Gift className="w-6 h-6" /> },
+          { name: "Definitely a surprise", icon: <Gift className="w-6 h-6" /> },
+          { name: "Italian", icon: <Utensils className="w-6 h-6" /> },
+          { name: "A surprise, obviously", icon: <Gift className="w-6 h-6" /> },
+          { name: "Surprise, surprise!", icon: <Gift className="w-6 h-6" /> },
+          { name: "Can't say, it's a surprise", icon: <Gift className="w-6 h-6" /> },
         ].map(({ name, icon }) => (
           <SelectButton
             key={name}
@@ -274,31 +218,19 @@ export default function EnchantingDateProposalApp() {
       </h2>
       <div className="grid grid-cols-2 gap-6 mb-6">
         {[
-          "The Notebook",
-          "La La Land",
-          "Titanic",
-          "Pride and Prejudice",
-          "Anyone But You",
-          "Past Lives",
-          "Love at First Sight",
-          "Through My Window 3",
-          "Something else",
+          "People",
+          "Hit charts from a random year",
+          "La La Land – and I agree with you that Emma Watson is a stronza",
+          "Some nerdy movie – your choice",
+          "We watch a sunset",
+          "Another funny musical – maybe about Scientology",
         ].map((movie) => (
           <motion.button
             key={movie}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="bg-white text-pink-600 hover:bg-pink-100 font-bold py-4 px-6 rounded-lg shadow-md transition-colors duration-300"
-            onClick={() => {
-              if (movie === "Something else") {
-                const customMovie = prompt(
-                  "What movie would you like to watch?"
-                );
-                if (customMovie) handleAnswer("movie", customMovie);
-              } else {
-                handleAnswer("movie", movie);
-              }
-            }}
+            onClick={() => handleAnswer("movie", movie)}
           >
             <Film className="mx-auto mb-2" />
             {movie}
@@ -354,7 +286,7 @@ export default function EnchantingDateProposalApp() {
         It&apos;s a date, my love!
       </h2>
       <p className="text-lg text-rose-500 mb-3 font-poppins">
-        I can&apos;t wait to see you on:
+        I can&apos;t wait to see you:
       </p>
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
@@ -363,7 +295,7 @@ export default function EnchantingDateProposalApp() {
         className="inline-block bg-gradient-to-r from-pink-100 to-rose-100 px-6 py-4 rounded-2xl border border-pink-200 mb-8"
       >
         <p className="text-3xl font-playfair font-bold text-pink-700">
-          {formatDate(answers.date)} at {answers.time}
+          {answers.date}
         </p>
       </motion.div>
       <motion.img
@@ -387,8 +319,8 @@ export default function EnchantingDateProposalApp() {
         transition={{ delay: 1, duration: 0.6 }}
         className="mt-8 space-y-3 text-lg text-pink-600 font-poppins"
       >
-        <p className="text-base">We&apos;ll enjoy some delicious <span className="font-semibold">{answers.food.join(", ")}</span>.</p>
-        <p className="text-base">Then we&apos;ll watch <span className="font-semibold italic">&quot;{answers.movie}&quot;</span> together.</p>
+        <p className="text-base">On the menu: <span className="font-semibold">{answers.food.join(", ")}</span>.</p>
+        <p className="text-base">And then: <span className="font-semibold italic">{answers.movie}</span>.</p>
         <p className="text-xl font-playfair font-bold mt-6">
           Your excitement level: <span className="text-rose-600">{answers.excitement}/100</span>
         </p>

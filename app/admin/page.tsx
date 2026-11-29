@@ -63,7 +63,7 @@ export default function AdminPage() {
               Response Time: {new Date(response.timestamp).toLocaleString()}
             </p>
             <div className="space-y-2 text-left">
-              <p>Date: {response.data.date ? new Date(response.data.date).toLocaleDateString() : 'Not selected'}</p>
+              <p>Date: {response.data.date || 'Not selected'}</p>
               <p>Time: {response.data.time || 'Not selected'}</p>
               <p>Food Choices: {response.data.food.join(', ') || 'Not selected'}</p>
               <p>Movie: {response.data.movie || 'Not selected'}</p>
@@ -74,4 +74,4 @@ export default function AdminPage() {
       )}
     </div>
   )
-} 
+}
